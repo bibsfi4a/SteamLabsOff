@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEAMLabs - Impact Report</title>
+    <!-- Google Fonts for a modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Basic Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.7; /* Slightly increased for better readability */
+            color: #4a4a4a; /* Softer dark grey */
+            background-color: #f0f2f5; /* Very light grey-blue for a clean background */
+            font-size: 1rem; /* Base font size */
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: #2c3e50; /* Dark blue/grey - good contrast */
+            margin-bottom: 1.2rem; /* Consistent space below headings */
+            font-weight: 700;
+        }
+
+        /* Standardized fluid font sizes for consistency */
+        h1 { font-size: clamp(2.2rem, 3.5vw, 3.5rem); }
+        h2 { font-size: clamp(1.8rem, 2.8vw, 2.8rem); }
+        h3 { font-size: clamp(1.4rem, 2.2vw, 2.2rem); }
+        h4 { font-size: clamp(1.1rem, 1.8vw, 1.8rem); }
+
+        p {
+            margin-bottom: 1.2rem; /* Consistent spacing */
+            font-size: 1.05em; /* Slightly larger paragraph text */
+        }
+
+        a {
+            text-decoration: none;
+            color: #3498db; /* A vibrant blue */
+            transition: color 0.2s ease-in-out; /* Smooth color transition */
+        }
+
+        a:hover {
+            color: #2980b9;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 90%;
+            margin: 0 auto;
+            padding: 2.5rem 0;
+        }
+
+        /* Header & Navigation (Consistent with other pages) */
+        header {
+            background-color: rgba(230, 245, 255, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+            padding: 0.7rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 0.7rem 2.5%;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 48px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        .nav-links .donate-btn a {
+            background-color: #e74c3c;
+            color: #fff;
+            padding: 0.4rem 0.9rem;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-links .donate-btn a:hover {
+            background-color: #c0392b;
+            transform: translateY(-1px);
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .burger div {
+            width: 22px;
+            height: 2px;
+            background-color: #2c3e50;
+            margin: 4px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .impact-hero-section {
+            position: relative;
+            background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.7)), url('https://i.ibb.co/VMyLhxc/IMG-0422.jpg') no-repeat center center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 4rem 2rem;
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .impact-hero-content {
+            max-width: 800px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .impact-hero-content h1 {
+            color: #fff;
+            margin-bottom: 1.5rem;
+            font-weight: 800; /* Extra bold for impact */
+            line-height: 1.2;
+        }
+
+        .impact-hero-content p {
+            font-size: 1.3rem; /* Larger sub-heading */
+            opacity: 0.95;
+            margin-bottom: 0;
+            font-weight: 600;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section-bg-white {
+            background-color: #fff;
+        }
+
+        /* Stats Section */
+        .stats-section .container {
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background-color: #fff;
+            padding: 2.5rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #3498db;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        .stat-card .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            color: #2ecc71; /* Vibrant green for numbers */
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .stat-description {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #555;
+            margin: 0;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background-color: #2c3e50; /* Dark background */
+            color: #fff;
+            padding: 6rem 0;
+        }
+
+        .testimonials-section h2 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .testimonial-carousel {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial-card {
+            background-color: #34495e; /* Slightly lighter dark blue */
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            /* Add fade-in/out transition */
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            position: absolute;
+            width: 100%;
+            top: 0;
+        }
+        .testimonial-card.active {
+            opacity: 1;
+            position: relative;
+        }
+
+        .testimonial-card blockquote {
+            font-size: 1.4rem;
+            font-style: italic;
+            line-height: 1.6;
+            color: #ecf0f1; /* Light grey text */
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-card cite {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #3498db; /* Blue for the name */
+        }
+        
+        /* Carousel Controls */
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .carousel-dot.active {
+            background-color: #fff;
+        }
+
+        /* Initiatives Section */
+        .initiatives-section h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .initiatives-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .initiative-card {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            background-color: #fff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .initiative-card:hover {
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        .initiative-card .initiative-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .initiative-card .initiative-content {
+            text-align: left;
+        }
+        .initiative-card h3 {
+            color: #3498db;
+        }
+
+        @media (min-width: 768px) {
+            .initiative-card {
+                flex-direction: row;
+                align-items: center;
+            }
+            .initiative-card:nth-child(even) {
+                flex-direction: row-reverse;
+            }
+            .initiative-card .initiative-image {
+                width: 45%;
+                flex-shrink: 0;
+            }
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: #cccccc;
+            padding: 4rem 0 2rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer .container {
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .footer-link-columns {
+            display: flex;
+            justify-content: center;
+            gap: 5rem;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-link-columns div {
+            text-align: left;
+        }
+
+        .footer-link-columns a {
+            display: block;
+            color: #cccccc;
+            margin-bottom: 0.8rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link-columns a:hover {
+            color: #3498db;
+        }
+
+        .footer-social {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .footer-social a {
+            color: #cccccc;
+            text-decoration: none;
+        }
+        .footer-social a:hover {
+            color: #3498db;
+        }
+
+        .footer-copyright {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #a0a0a0;
+            max-width: 70%;
+            line-height: 1.5;
+        }
+
+        /* Mobile Responsive Styles */
+        @keyframes navLinkFade {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0px); }
+        }
+
+        @media (max-width: 992px) {
+            .stat-card .stat-number { font-size: 3rem; }
+            .testimonial-card blockquote { font-size: 1.2rem; }
+        }
+        @media (max-width: 768px) {
+            body { font-size: 0.9rem; }
+            section { padding: 3rem 0; }
+            .burger { display: block; }
+            .nav-links {
+                position: fixed;
+                right: 0;
+                top: 71px;
+                height: calc(100vh - 71px);
+                background-color: #ffffff;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                width: 70%;
+                transform: translateX(100%);
+                transition: transform 0.5s ease-in;
+                z-index: 999;
+                padding-top: 2rem;
+                box-shadow: -2px 0 8px rgba(0,0,0,0.15);
+                gap: 0;
+                overflow-y: auto;
+            }
+            .nav-links.nav-active { transform: translateX(0%); }
+            .nav-links li { opacity: 0; width: 100%; text-align: center; }
+            .nav-links a { display: block; padding: 1rem; width: 100%; }
+            .nav-links .donate-btn a { margin: 1rem auto; display: inline-block; width: auto; }
+            .toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+            .toggle .line2 { opacity: 0; }
+            .toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+            .footer-link-columns { flex-direction: column; gap: 2rem; align-items: center; }
+            .footer-link-columns div { text-align: center; }
+            .initiative-card .initiative-image { height: 250px; }
+        }
+        @media (max-width: 480px) {
+            .stat-card { padding: 1.5rem 1rem; }
+            .stat-card .stat-number { font-size: 2.5rem; }
+            .testimonial-card { padding: 1.5rem; }
+            .testimonial-card blockquote { font-size: 1.1rem; }
+            .initiative-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html" aria-label="STEAMLabs Home">
+                    <img src="https://i.ibb.co/Xf4CCb4j/Screenshot-2025-08-30-at-12-40-21-AM.png" alt="STEAMLabs Logo" class="logo-img">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="index.html#get-involved">Get Involved</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="members.html">Our Board</a></li>
+                <li class="donate-btn"><a href="#donate">Donate</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Impact Hero Section -->
+        <section class="impact-hero-section">
+            <div class="impact-hero-content">
+                <h1>Our Impact by the Numbers</h1>
+                <p>Quantifying our commitment to a brighter future through STEM education.</p>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section section-bg-white">
+            <div class="container">
+                <h2>A Year of Growth and Engagement</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">100+</div>
+                        <h4 class="stat-description">Volunteers Engaged</h4>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
+                        <h4 class="stat-description">Workshops Conducted</h4>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">2000+</div>
+                        <h4 class="stat-description">Students Reached</h4>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <h4 class="stat-description">Countries with Chapters</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials-section">
+            <div class="container">
+                <h2>Voices from Our Community</h2>
+                <div class="testimonial-carousel">
+                    <!-- Testimonial slides will be dynamically inserted here -->
+                </div>
+                <div class="carousel-controls">
+                    <!-- Dots for carousel navigation will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Initiatives Section -->
+        <section class="initiatives-section">
+            <div class="container">
+                <h2>Our Key Initiatives</h2>
+                <div class="initiatives-grid">
+                    <div class="initiative-card">
+                        <img src="https://i.ibb.co/C59R02HN/Sugarland-TX-The-Learning-Experience-Spring-Branch-1.jpg" alt="Children participating in a hands-on workshop" class="initiative-image">
+                        <div class="initiative-content">
+                            <h3>Hands-On Workshops</h3>
+                            <p>Our core program brings interactive STEM workshops to schools and community centers. We focus on project-based learning, allowing students to build, experiment, and see scientific principles in action. These sessions are designed to be fun, memorable, and educational, sparking a lifelong interest in STEM.</p>
+                        </div>
+                    </div>
+                    <div class="initiative-card">
+                        <img src="https://i.ibb.co/GvVcXDD6/Portland-Rivergrove-Elementary-School.jpg" alt="A volunteer mentoring a young student" class="initiative-image">
+                        <div class="initiative-content">
+                            <h3>Mentorship Program</h3>
+                            <p>We connect high school and college students with younger learners, providing guidance, support, and a relatable role model in the STEM fields. This initiative helps build confidence and provides a clear pathway for students who may not have otherwise considered a future in STEM.</p>
+                        </div>
+                    </div>
+                    <div class="initiative-card">
+                        <img src="https://i.ibb.co/HThQgG94/Screenshot-2025-08-18-at-4-40-43-PM.png" alt="Map showing global chapter locations" class="initiative-image">
+                        <div class="initiative-content">
+                            <h3>Global Chapter Expansion</h3>
+                            <p>Believing that talent is everywhere but opportunity is not, we are actively working to establish new chapters across the globe. By partnering with local leaders and organizations, we adapt our curriculum to meet the specific needs of each community, creating a truly global network of young innovators.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-link-columns">
+                <div>
+                    <a href="about.html">About Us</a>
+                    <a href="index.html#programs">Programs</a>
+                    <a href="impact.html">Our Impact</a>
+                    <a href="index.html#countries-impacted">Global Reach</a>
+                </div>
+                <div>
+                    <a href="index.html#get-involved">Get Involved</a>
+                    <a href="index.html#contact">Contact</a>
+                    <a href="members.html">Our Board</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-social">
+                <a href="https://www.instagram.com/steamlabs_official" target="_blank">Instagram</a>
+            </div>
+            <p class="footer-copyright">&copy; 2025 STEAMLabs. All rights reserved. STEAMLabs is a registered 501(c)(3) nonprofit organization.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Basic JavaScript for mobile navigation toggle
+        const burger = document.querySelector('.burger');
+        const nav = document.querySelector('.nav-links');
+        const navLinks = document.querySelectorAll('.nav-links li');
+
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('nav-active');
+            navLinks.forEach((link, index) => {
+                if (link.style.animation) {
+                    link.style.animation = '';
+                } else {
+                    link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
+                }
+            });
+            burger.classList.toggle('toggle');
+        });
+
+        // Testimonial Carousel Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const testimonials = [
+                {
+                    quote: "The workshop was so much fun! I never knew science could be this exciting. I want to be an engineer when I grow up.",
+                    cite: "— Maria, 4th Grade Student"
+                },
+                {
+                    quote: "As a teacher in an underserved school, I'm so grateful for STEAMLabs. They bring resources and an energy that we just can't replicate. Our students' engagement in science has skyrocketed.",
+                    cite: "— Mr. Davis, Elementary School Teacher"
+                },
+                {
+                    quote: "Volunteering with STEAMLabs has been one of the most rewarding experiences of my life. Seeing the 'aha!' moment on a child's face is priceless.",
+                    cite: "— Chloe, High School Volunteer"
+                }
+            ];
+
+            const carouselContainer = document.querySelector('.testimonial-carousel');
+            const dotsContainer = document.querySelector('.carousel-controls');
+            let currentIndex = 0;
+
+            function renderCarousel() {
+                carouselContainer.innerHTML = '';
+                dotsContainer.innerHTML = '';
+                
+                testimonials.forEach((testimonial, index) => {
+                    // Create Card
+                    const card = document.createElement('div');
+                    card.className = 'testimonial-card';
+                    if (index === currentIndex) {
+                        card.classList.add('active');
+                    }
+                    card.innerHTML = `
+                        <blockquote>"${testimonial.quote}"</blockquote>
+                        <cite>${testimonial.cite}</cite>
+                    `;
+                    carouselContainer.appendChild(card);
+
+                    // Create Dot
+                    const dot = document.createElement('div');
+                    dot.className = 'carousel-dot';
+                    if (index === currentIndex) {
+                        dot.classList.add('active');
+                    }
+                    dot.addEventListener('click', () => {
+                        currentIndex = index;
+                        renderCarousel();
+                    });
+                    dotsContainer.appendChild(dot);
+                });
+            }
+
+            function nextTestimonial() {
+                currentIndex = (currentIndex + 1) % testimonials.length;
+                renderCarousel();
+            }
+
+            renderCarousel();
+            setInterval(nextTestimonial, 7000); // Auto-rotate every 7 seconds
+        });
+    </script>
+</body>
+</html>

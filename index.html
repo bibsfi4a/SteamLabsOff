@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEAMLabs | Empowering Innovators</title>
+    <!-- Google Fonts for a modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Firebase SDKs -->
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"></script>
+    
+    <style>
+        /* This single line of CSS enables smooth scrolling for all anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Basic Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6; 
+            color: #4a4a4a; 
+            background-color: #fff; /* Changed to white for the new design */
+            font-size: 0.95rem; 
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: #2c3e50; 
+            margin-bottom: 1rem; 
+            font-weight: 700;
+        }
+
+        /* Standardized fluid font sizes for consistency */
+        h1 { font-size: clamp(2.2rem, 3.5vw, 3.5rem); }
+        h2 { font-size: clamp(1.8rem, 2.8vw, 2.8rem); }
+        h3 { font-size: clamp(1.4rem, 2.2vw, 2.2rem); }
+
+        p {
+            margin-bottom: 1rem; 
+            font-size: 0.95em; 
+        }
+
+        a {
+            text-decoration: none;
+            color: #3498db; 
+            transition: color 0.2s ease-in-out; 
+        }
+
+        a:hover {
+            color: #2980b9;
+        }
+
+        .container {
+            max-width: 1100px; 
+            width: 90%; 
+            margin: 0 auto;
+            padding: 2rem 0; 
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            margin-top: 1rem;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn-small {
+            display: inline-block;
+            padding: 0.5rem 1.1rem;
+            font-size: 0.85rem;
+            background-color: #3498db;
+            color: #fff;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn-small:hover {
+            background-color: #2980b9;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+        }
+        
+        .btn-dark-outline {
+            background-color: transparent;
+            color: #2c3e50;
+            border: 2px solid #2c3e50;
+            font-weight: 700;
+        }
+
+        .btn-dark-outline:hover {
+            background-color: #2c3e50;
+            color: #fff;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(230, 245, 255, 0.6); 
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); 
+            padding: 0.7rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+            width: 100%; 
+            padding: 0.7rem 2.5%; 
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 48px; 
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem; 
+            align-items: center;
+        }
+
+        .nav-links li {
+            margin-left: 0;
+        }
+
+        .nav-links a {
+            color: #2c3e50; 
+            font-weight: 600;
+            font-size: 0.95rem; 
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #3498db; 
+        }
+
+        .nav-links .donate-btn a {
+            background-color: #e74c3c;
+            color: #fff;
+            padding: 0.4rem 0.9rem; 
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-links .donate-btn a:hover {
+            background-color: #c0392b;
+            transform: translateY(-1px);
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .burger div {
+            width: 22px; 
+            height: 2px; 
+            background-color: #2c3e50; 
+            margin: 4px; 
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative; 
+            background: 
+                linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+                url('https://i.ibb.co/TBNg24j5/IMG-7435-modified.png') no-repeat center center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 4rem 1.5rem;
+            min-height: 45vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover; 
+            background-position: center;
+            background-color: #666; 
+            overflow: hidden; 
+            z-index: 1; 
+            width: 100%;
+        }
+
+        .hero-content {
+            max-width: 800px; 
+            width: 90%;
+            position: relative; 
+            z-index: 2;
+            text-shadow: 1px 1px 6px rgba(0,0,0,0.4); 
+        }
+
+        .hero-content h1 {
+            color: #fff;
+            font-size: clamp(2.2rem, 3.0vw, 3.8rem); 
+            margin: 0; 
+            line-height: 1.2;
+        }
+        
+        .hero-content .slogan-quote {
+            font-weight: 900;
+            font-style: normal;
+            font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        /* Section Styling (General) */
+        section {
+            padding: 4.5rem 0; /* Standardized vertical padding */
+            width: 100%;
+        }
+        .section-bg-light {
+             background-color: #f9f9f9;
+        }
+
+        /* NEW: Alternating Layout Section */
+        .alternating-layout {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            max-width: 1100px;
+            width: 90%;
+            margin: 0 auto;
+        }
+        .alternating-layout .text-column,
+        .alternating-layout .image-column {
+            flex: 1;
+        }
+        .alternating-layout .text-column {
+            text-align: left;
+        }
+        .alternating-layout .image-column img {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .alternating-layout.image-right {
+            flex-direction: row-reverse;
+        }
+        .alternating-layout h2 {
+            font-size: clamp(2rem, 3vw, 3rem);
+        }
+        .alternating-layout p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        /* NEW: Stats Section */
+        .stats-section-new {
+            text-align: center;
+        }
+        .stats-section-new .container {
+            max-width: 900px;
+        }
+        .stats-section-new h2 {
+            font-size: clamp(2rem, 3vw, 3rem);
+            margin-bottom: 1rem;
+        }
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 700;
+            color: #2c3e50;
+            display: block;
+        }
+        .stat-number strong {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+        }
+        .stat-label {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+
+        /* Get Involved Section */
+        .get-involved-section .involvement-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+            gap: 1.8rem; 
+            margin-top: 2.5rem; 
+            width: 100%;
+        }
+        .get-involved-section h2 {
+            text-align: center;
+        }
+
+        .option-card {
+            background-color: #fff;
+            padding: 1.8rem; 
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+            text-align: center; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            min-height: 220px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .option-card h3 {
+            color: #2ecc71;
+            margin-bottom: 0.7rem;
+        }
+
+        .option-card p {
+            font-size: 0.95em;
+            color: #666;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .option-card .btn-small {
+            margin-top: 1rem; 
+        }
+
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+        }
+        .contact-section .container {
+            max-width: 650px; 
+            width: 90%;
+        }
+        .contact-section p {
+            font-size: 1em; 
+            margin-bottom: 1rem; 
+        }
+        .contact-section a {
+            font-weight: 700;
+        }
+        
+        /* New styling for the "View Board Members" button */
+        .btn-board-members {
+            display: inline-block;
+            padding: 0.8rem 1.8rem; 
+            font-size: 0.95rem; 
+            font-weight: 700;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+            margin-top: 1rem; 
+            margin-bottom: 1.5rem; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-board-members:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: #cccccc;
+            padding: 4rem 0 2rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        footer .container {
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .footer-link-columns {
+            display: flex;
+            justify-content: center;
+            gap: 5rem;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-link-columns div {
+            text-align: left;
+        }
+
+        .footer-link-columns a {
+            display: block;
+            color: #cccccc;
+            margin-bottom: 0.8rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link-columns a:hover {
+            color: #3498db;
+        }
+
+        .footer-social {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .footer-social a {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            color: #3498db;
+        }
+
+        .footer-copyright {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #a0a0a0;
+            max-width: 70%;
+            line-height: 1.5;
+        }
+
+        /* Full-page canvas for background animation */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Modal Styles (General for Forms) */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.3s, opacity 0.3s ease-in-out;
+            z-index: 2000;
+        }
+
+        .modal.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 1.8rem; 
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            transform: translateY(-15px);
+            transition: transform 0.3s ease-in-out;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.7rem;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: #3498db;
+        }
+
+        .modal-close-btn {
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            color: #777;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .modal-close-btn:hover {
+            color: #e74c3c;
+        }
+
+        .modal-form label {
+            display: block;
+            text-align: left;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        .modal-form input[type="text"],
+        .modal-form input[type="email"],
+        .modal-form select,
+        .modal-form textarea {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 0.9rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .modal-form input[type="text"]:focus,
+        .modal-form input[type="email"]:focus,
+        .modal-form select:focus,
+        .modal-form textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.3);
+        }
+
+        .modal-form textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+        
+        .modal-form .checkbox-group label {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.6rem;
+            font-weight: 400;
+            text-align: left;
+            line-height: 1.3;
+        }
+
+        .modal-form .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-right: 0.6rem;
+            margin-bottom: 0;
+            transform: scale(0.9);
+            flex-shrink: 0;
+            margin-top: 0.1em;
+        }
+        
+        .modal-form .checkbox-group .other-text-input {
+            margin-top: 0.3rem;
+            margin-left: 1.5rem;
+            width: calc(100% - 1.5rem);
+        }
+
+        .modal-form .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .modal-form button[type="submit"] {
+            display: block;
+            width: 100%;
+            padding: 0.9rem;
+            background-color: #2ecc71;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 3px 8px rgba(46, 204, 113, 0.3);
+        }
+
+        .modal-form button[type="submit"]:hover {
+            background-color: #27ae60;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(46, 204, 113, 0.4);
+        }
+        
+        .discord-info {
+            background-color: #f0f8ff;
+            border-left: 4px solid #3498db;
+            padding: 0.9rem;
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            text-align: left;
+            font-size: 0.85rem;
+            color: #333;
+        }
+        .discord-info a {
+            font-weight: 700;
+        }
+
+        #message-box {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+            z-index: 2001;
+        }
+
+        #message-box.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Image Carousel Section */
+        .image-carousel-section {
+            padding: 3rem 0; 
+            text-align: center;
+            background-color: #f8f8f8;
+            width: 100%; 
+            overflow: hidden; 
+        }
+
+        .image-carousel-section h2 {
+            margin-bottom: 2rem; 
+        }
+
+        .carousel-wrapper {
+            position: relative;
+            width: 100%; 
+            margin: 0; 
+            overflow: hidden;
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            color: #333;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            transition: background-color 0.3s ease, transform 0.2s ease, opacity 0.4s ease;
+            opacity: 0; 
+        }
+        
+        .carousel-wrapper:hover .carousel-arrow {
+            opacity: 1; 
+        }
+
+        .carousel-arrow:hover {
+            background-color: #fff;
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .prev-arrow {
+            left: 20px;
+        }
+
+        .next-arrow {
+            right: 20px;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: max-content; 
+        }
+        
+        .carousel-image-container {
+            margin-right: 15px; 
+            padding: 0; 
+            background-color: transparent; 
+            border: none; 
+            border-radius: 0; 
+            box-shadow: none; 
+            flex: 0 0 18vw; 
+            max-width: 18vw; 
+            height: 12.6vw; 
+            overflow: hidden; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .carousel-image-container:nth-last-child(n + 5) { 
+             margin-right: 15px;
+        }
+
+        .carousel-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            border-radius: 0; 
+        }
+
+        .btn-gallery {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            background-color: #3498db; 
+            color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-top: 2.5rem; 
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-gallery:hover {
+            background-color: #2980b9; 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        @keyframes navLinkFade {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0px);
+            }
+        }
+
+        /* =================================== */
+        /*    COMPREHENSIVE MEDIA QUERIES      */
+        /* =================================== */
+        @media (max-width: 768px) {
+            body {
+                font-size: 0.9rem;
+            }
+            section {
+                padding: 2.5rem 0;
+            }
+            .container {
+                padding: 1.5rem 0;
+            }
+            /* NEW: Stack alternating layout on mobile */
+            .alternating-layout {
+                flex-direction: column !important; /* Force stacking */
+                text-align: center;
+            }
+            .alternating-layout .text-column {
+                text-align: center;
+                margin-top: 2rem;
+            }
+             .alternating-layout.image-right .text-column {
+                order: 2; /* Ensure text is below image */
+            }
+             .alternating-layout.image-right .image-column {
+                order: 1;
+            }
+            .stats-grid {
+                flex-direction: column;
+            }
+
+            .hero-section {
+                padding: 6rem 1rem;
+                min-height: 45vh;
+            }
+            .burger {
+                display: block; 
+            }
+            .nav-links {
+                position: fixed;
+                right: 0;
+                top: 71px; 
+                height: calc(100vh - 71px);
+                background-color: #ffffff;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                width: 70%;
+                transform: translateX(100%);
+                transition: transform 0.5s ease-in;
+                z-index: 999;
+                padding-top: 2rem;
+                box-shadow: -2px 0 8px rgba(0,0,0,0.15);
+                gap: 0;
+                overflow-y: auto;
+            }
+            .nav-links.nav-active {
+                transform: translateX(0%);
+            }
+            .nav-links li {
+                opacity: 0;
+                width: 100%;
+                text-align: center;
+            }
+            .nav-links a {
+                display: block;
+                padding: 1rem;
+                width: 100%;
+            }
+            .nav-links .donate-btn a {
+                margin: 1rem auto;
+                display: inline-block;
+                width: auto;
+            }
+            .toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+            .toggle .line2 { opacity: 0; }
+            .toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+
+            .carousel-image-container {
+                flex: 0 0 35vw; 
+                max-width: 35vw;
+                height: 24.5vw;
+                margin-right: 10px;
+            }
+            
+            .footer-link-columns {
+                flex-direction: column;
+                gap: 2rem;
+                align-items: center;
+                text-align: center;
+            }
+            .footer-link-columns div {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-section {
+                min-height: 40vh;
+            }
+            .carousel-image-container {
+                flex: 0 0 60vw; 
+                max-width: 60vw;
+                height: 42vw;
+            }
+            .carousel-arrow {
+                width: 35px;
+                height: 35px;
+                font-size: 1.2rem;
+            }
+            .prev-arrow { left: 10px; }
+            .next-arrow { right: 10px; }
+
+            .btn, .btn-small, .btn-gallery, .btn-dark-outline, .btn-board-members {
+                padding: 0.7rem 1.4rem;
+                font-size: 0.9rem;
+                width: 100%;
+                margin-right: 0;
+            }
+
+            .modal-content {
+                padding: 1.2rem;
+            }
+            .modal-header h3 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.16.0"
+  }
+}
+</script>
+</head>
+<body>
+    <!-- Full-page canvas for the particle animation -->
+    <canvas id="particle-canvas"></canvas>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html" aria-label="STEAMLabs Home">
+                    <img src="https://i.ibb.co/Xf4CCb4j/Screenshot-2025-08-30-at-12-40-21-AM.png" alt="STEAMLabs Logo" class="logo-img">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="index.html#get-involved">Get Involved</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="members.html">Our Board</a></li>
+                <li class="donate-btn"><a href="#donate">Donate</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <h1 class="slogan-quote">"STEM for all. Curiosity for life."</h1>
+            </div>
+        </section>
+
+        <section id="mission">
+            <div class="alternating-layout">
+                <div class="image-column">
+                    <img src="https://i.ibb.co/GvVcXDD6/Portland-Rivergrove-Elementary-School.jpg" alt="Students engaged in a STEAMLabs workshop">
+                </div>
+                <div class="text-column">
+                    <h2>Our Mission</h2>
+                    <p><b>STEAMLabs</b> is a 501(c)(3) nonprofit dedicated to providing high-quality, engaging <b>STEM</b> education to low-income and underserved students. We believe that every child deserves the opportunity to explore, innovate, and thrive in science, technology, engineering, arts, and mathematics.</p>
+                    <a href="about.html" class="btn btn-dark-outline">More About Us</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="impact-stats" class="stats-section-new section-bg-light">
+            <div class="container">
+                <h2>We make a difference.</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number"><strong>100+</strong></span>
+                        <p class="stat-label">Volunteers Engaged</p>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number"><strong>2000+</strong></span>
+                        <p class="stat-label">Students Reached</p>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number"><strong>5</strong> Countries</span>
+                        <p class="stat-label">with Active Chapters</p>
+                    </div>
+                </div>
+                <a href="impact.html" class="btn btn-dark-outline">See Our Impact</a>
+            </div>
+        </section>
+
+        <section id="programs">
+            <div class="alternating-layout image-right">
+                <div class="image-column">
+                    <img src="https://i.ibb.co/Rpj8Xw6W/Katy-The-Learning-Experience-Katy-Mills-2.jpg" alt="A classroom of children working on STEAMLabs projects">
+                </div>
+                <div class="text-column">
+                    <h2>Our Programs</h2>
+                    <p>Our programs are designed to be hands-on, collaborative, and fun. From glow-in-the-dark chemistry to building simple robots, we create memorable learning experiences that demystify complex topics and empower students to see themselves as scientists, creators, and problem-solvers.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="image-carousel-section" id="impact-in-action">
+            <div class="container">
+                <h2>Our Impact in Action</h2>
+            </div>
+            <div class="carousel-wrapper">
+                <button class="carousel-arrow prev-arrow">&lt;</button>
+                <div class="carousel-track">
+                </div>
+                <button class="carousel-arrow next-arrow">&gt;</button>
+            </div>
+            <a href="gallery.html" class="btn btn-gallery">View Full Gallery</a>
+        </section>
+        
+        <section id="get-involved" class="get-involved-section section-bg-light">
+            <div class="container">
+                <h2>Get Involved: Make a Difference</h2>
+                <div class="involvement-options">
+                    <div class="option-card">
+                        <h3>Volunteer</h3>
+                        <p>Dedicate your time and expertise to mentor students or assist with workshops.</p>
+                        <a href="#" class="btn-small" id="open-volunteer-modal">Become a Volunteer</a>
+                    </div>
+                    <div class="option-card">
+                        <h3>Partner</h3>
+                        <p>Collaborate with us to expand our reach and resources in your community.</p>
+                        <a href="#" class="btn-small" id="open-partner-modal">Partner With Us</a>
+                    </div>
+                    <div class="option-card">
+                        <h3>Donate</h3>
+                        <p>Your contribution directly supports our programs and empowers more students.</p>
+                        <a href="#donate" class="btn-small">Support Our Mission</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2>Contact Us</h2>
+                <p><b>Have questions? Want to get involved?</b> Reach out to us!</p>
+                <p>Email: <a href="mailto:steamlabsintl@gmail.com">steamlabsintl@gmail.com</a></p>
+                <a href="members.html" class="btn-board-members">View Board Members</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-link-columns">
+                <div>
+                    <a href="about.html">About Us</a>
+                    <a href="index.html#programs">Programs</a>
+                    <a href="impact.html">Our Impact</a>
+                    <a href="index.html#countries-impacted">Global Reach</a>
+                </div>
+                <div>
+                    <a href="index.html#get-involved">Get Involved</a>
+                    <a href="index.html#contact">Contact</a>
+                    <a href="members.html">Our Board</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-social">
+                <a href="https://www.instagram.com/steamlabs_official" target="_blank">Instagram</a>
+            </div>
+            <p class="footer-copyright">&copy; 2025 STEAMLabs. All rights reserved. STEAMLabs is a registered 501(c)(3) nonprofit organization.</p>
+        </div>
+    </footer>
+
+    <!-- Volunteer Application Modal -->
+    <div id="volunteer-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Become a Volunteer</h3>
+                <button class="modal-close-btn">&times;</button>
+            </div>
+            <form id="volunteer-form" class="modal-form">
+                <div class="form-group">
+                    <label for="volunteer-first-name">First Name <span style="color: red;">*</span>:</label>
+                    <input type="text" id="volunteer-first-name" name="first_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="volunteer-last-name">Last Name <span style="color: red;">*</span>:</label>
+                    <input type="text" id="volunteer-last-name" name="last_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="volunteer-preferred-name">Preferred Name:</label>
+                    <input type="text" id="volunteer-preferred-name" name="preferred_name">
+                </div>
+                <div class="form-group">
+                    <label for="volunteer-pronouns">Pronouns:</label>
+                    <input type="text" id="volunteer-pronouns" name="pronouns">
+                </div>
+                <div class="form-group">
+                    <label for="volunteer-personal-email">Personal Email <span style="color: red;">*</span>:</label>
+                    <input type="email" id="volunteer-personal-email" name="personal_email" required>
+                </div>
+                <div class="form-group">
+                    <label for="volunteer-contact-way">Best way to contact you (email, phone number, Instagram, etc.) <span style="color: red;">*</span>:</label>
+                    <input type="text" id="volunteer-contact-way" name="contact_preference" required>
+                </div>
+                <div class="form-group">
+                    <label for="volunteer-city">City <span style="color: red;">*</span>:</label>
+                    <input type="text" id="volunteer-city" name="city" required>
+                </div>
+                <div class="form-group">
+                    <label for="volunteer-state">State <span style="color: red;">*</span>:</label>
+                    <input type="text" id="volunteer-state" name="state" required>
+                </div>
+                <div class="form-group">
+                    <label for="volunteer-school">School <span style="color: red;">*</span>:</label>
+                    <input type="text" id="volunteer-school" name="school" required>
+                </div>
+                <div class="form-group">
+                    <label for="volunteer-grade-level">Grade Level <span style="color: red;">*</span>:</label>
+                    <select id="volunteer-grade-level" name="grade_level" required>
+                        <option value="">--Please choose an option--</option>
+                        <option value="9th Grade">9th Grade</option>
+                        <option value="10th Grade">10th Grade</option>
+                        <option value="11th Grade">11th Grade</option>
+                        <option value="12th Grade">12th Grade</option>
+                        <option value="College/University">College/University</option>
+                        <option value="Graduate School">Graduate School</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="volunteer-graduation-year">High School Graduation Year <span style="color: red;">*</span>:</label>
+                    <input type="text" id="volunteer-graduation-year" name="graduation_year" placeholder="e.g., 2025" required>
+                </div>
+                <div class="form-group">
+                    <label for="volunteer-tshirt-size">T Shirt Size <span style="color: red;">*</span>:</label>
+                    <select id="volunteer-tshirt-size" name="tshirt_size" required>
+                        <option value="">--Please choose an option--</option>
+                        <option value="XS">XS</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Areas of Interest (check all that apply) <span style="color: red;">*</span>:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="areas_of_interest" value="Chemistry demos"> Chemistry demos</label>
+                        <label><input type="checkbox" name="areas_of_interest" value="Physics/Engineering builds"> Physics/Engineering builds</label>
+                        <label><input type="checkbox" name="areas_of_interest" value="Biology & life sciences"> Biology & life sciences</label>
+                        <label><input type="checkbox" name="areas_of_interest" value="Environmental science"> Environmental science</label>
+                        <label><input type="checkbox" name="areas_of_interest" value="Coding/Robotics"> Coding/Robotics</label>
+                        <label><input type="checkbox" name="areas_of_interest" value="Art/Design for STEAM"> Art/Design for STEAM</label>
+                        <label><input type="checkbox" name="areas_of_interest" value="Photography/Video"> Photography/Video</label>
+                        <label><input type="checkbox" name="areas_of_interest" value="Outreach & Events"> Outreach & Events</label>
+                        <label><input type="checkbox" name="areas_of_interest" value="Website/Tech"> Website/Tech</label>
+                        <label>
+                            <input type="checkbox" name="areas_of_interest" value="Other"> Other:
+                            <input type="text" name="areas_of_interest_other_text" class="other-text-input" placeholder="Please specify">
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Skills (check all that apply) <span style="color: red;">*</span>:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="skills" value="Public speaking"> Public speaking</label>
+                        <label><input type="checkbox" name="skills" value="Leading groups of kids"> Leading groups of kids</label>
+                        <label><input type="checkbox" name="skills" value="Slide design (Google Slides/Canva)"> Slide design (Google Slides/Canva)</label>
+                        <label><input type="checkbox" name="skills" value="Soldering/Arduino"> Soldering/Arduino</label>
+                        <label><input type="checkbox" name="skills" value="Basic lab safety"> Basic lab safety</label>
+                        <label><input type="checkbox" name="skills" value="Graphic design"> Graphic design</label>
+                        <label><input type="checkbox" name="skills" value="Video editing"> Video editing</label>
+                        <label><input type="checkbox" name="skills" value="Spreadsheet/organizing"> Spreadsheet/organizing</label>
+                        <label><input type="checkbox" name="skills" value="Grant writing"> Grant writing</label>
+                        <label><input type="checkbox" name="skills" value="Photography"> Photography</label>
+                        <label>
+                            <input type="checkbox" name="skills" value="Other"> Other:
+                            <input type="text" name="skills_other_text" class="other-text-input" placeholder="Please specify">
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Roles You're Interested In:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="roles_interested_in" value="General Member (events helper)"> General Member (events helper)</label>
+                        <label><input type="checkbox" name="roles_interested_in" value="Experiments/Procedures Team"> Experiments/Procedures Team</label>
+                        <label><input type="checkbox" name="roles_interested_in" value="School Outreach/Partnerships"> School Outreach/Partnerships</label>
+                        <label><input type="checkbox" name="roles_interested_in" value="Social Media/Design"> Social Media/Design</label>
+                        <label><input type="checkbox" name="roles_interested_in" value="Photographer/Videographer"> Photographer/Videographer</label>
+                        <label><input type="checkbox" name="roles_interested_in" value="Fundraising/Grants"> Fundraising/Grants</label>
+                        <label><input type="checkbox" name="roles_interested_in" value="Chapter Leader"> Chapter Leader (in charge of leading all STEAMLabs members in your region)</label>
+                    </div>
+                </div>
+                <div class="discord-info">
+                    <p>Lastly, all STEAMLabs announcements, chapter-specific rules, policies, and communications will be shared exclusively through our Discord server. Joining the server is MANDATORY in order to stay updated and participate in events.</p>
+                    <p><a href="https://discord.gg/CAUkEyUM6" target="_blank">https://discord.gg/CAUkEyUM6</a></p>
+                </div>
+                <div class="form-group">
+                    <label for="volunteer-any-questions">Any Questions?:</label>
+                    <textarea id="volunteer-any-questions" name="any_questions" rows="4"></textarea>
+                </div>
+                <button type="submit">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Partner Application Modal -->
+    <div id="partner-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Partner With Us</h3>
+                <button class="modal-close-btn">&times;</button>
+            </div>
+            <form id="partner-form" class="modal-form">
+                <div class="form-group">
+                    <label for="partner-corporation-name">Corporation Name:</label>
+                    <input type="text" id="partner-corporation-name" name="corporation_name" required>
+                </div>
+                <div class="form-group">
+                    <label for="partner-corporation-type">Corporation Type:</label>
+                    <select id="partner-corporation-type" name="corporation_type" required>
+                        <option value="">--Please choose an option--</option>
+                        <option value="Non-profit">Non-profit</option>
+                        <option value="For-profit">For-profit</option>
+                        <option value="501(c)(3)">501(c)(3)</option>
+                        <option value="Educational Institution">Educational Institution</option>
+                        <option value="Administrative Authority">Administrative Authority</option>
+                        <option value="Business Organization">Business Organization</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="partner-email">Email:</label>
+                    <input type="email" id="partner-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="partner-message">Leave us a message:</label>
+                    <textarea id="partner-message" name="message" rows="4"></textarea>
+                </div>
+                <button type="submit">Submit Partnership Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Message Box for form submission feedback -->
+    <div id="message-box"></div>
+
+    <!-- JavaScript for mobile navigation, drag-and-drop, and particle animation -->
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+        // =========================================================================
+        // IMPORTANT: Firebase Configuration for Deployment
+        // =========================================================================
+        const deployedFirebaseConfig = {
+            apiKey: "AIzaSyAxYx7VtjjjIEKobaee6XIAw-xvE9S0jnN8", 
+            authDomain: "steamlabs-website-official.firebaseapp.com", 
+            projectId: "steamlabs-website-official", 
+            storageBucket: "steamlabs-website-official.firebasestorage.app", 
+            messagingSenderId: "915626651326", 
+            appId: "1:915626651326:web:980a5a29a70597e46578ef", 
+            measurementId: "G-Y1157LRKEY" 
+        };
+
+        const firebaseConfig = typeof __firebase_config !== 'undefined' 
+                             ? JSON.parse(__firebase_config) 
+                             : deployedFirebaseConfig; 
+
+        const appId = typeof __app_id !== 'undefined' 
+                      ? __app_id 
+                      : firebaseConfig.projectId; 
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+
+        let isFirebaseReady = false; 
+
+        function showMessage(message, type = 'success') {
+            const messageBox = document.getElementById('message-box');
+            messageBox.textContent = message;
+            messageBox.className = ''; 
+            messageBox.classList.add('show');
+            messageBox.classList.add(type); 
+
+            setTimeout(() => {
+                messageBox.classList.remove('show');
+            }, 3000);
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                console.log("Firebase authenticated. User UID:", user.uid);
+                isFirebaseReady = true;
+                attachFormSubmitHandlers(); 
+            } else {
+                console.log("Firebase not authenticated. Attempting anonymous sign-in...");
+                try {
+                    if (typeof __initial_auth_token !== 'undefined') {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                        console.log("Signed in with custom token to Firebase.");
+                    } else {
+                        await signInAnonymously(auth);
+                        console.log("Signed in anonymously to Firebase.");
+                    }
+                } catch (error) {
+                    console.error("Error during Firebase authentication:", error);
+                    showMessage("Failed to authenticate with Firebase. Forms may not work.", 'error');
+                }
+            }
+        });
+        
+        function attachModalToggleHandlers() {
+            const openVolunteerModalBtn = document.getElementById('open-volunteer-modal');
+            const volunteerModal = document.getElementById('volunteer-modal');
+            const closeVolunteerModalBtn = volunteerModal.querySelector('.modal-close-btn');
+
+            const openPartnerModalBtn = document.getElementById('open-partner-modal');
+            const partnerModal = document.getElementById('partner-modal');
+            const closePartnerModalBtn = partnerModal.querySelector('.modal-close-btn');
+
+            // --- Volunteer Modal ---
+            if (openVolunteerModalBtn) {
+                openVolunteerModalBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    volunteerModal.classList.add('show');
+                });
+            }
+
+            if (closeVolunteerModalBtn) {
+                closeVolunteerModalBtn.addEventListener('click', () => {
+                    volunteerModal.classList.remove('show');
+                });
+            }
+
+            if (volunteerModal) {
+                volunteerModal.addEventListener('click', (e) => {
+                    if (e.target === volunteerModal) {
+                        volunteerModal.classList.remove('show');
+                    }
+                });
+            }
+
+            // --- Partner Modal ---
+            if (openPartnerModalBtn) {
+                openPartnerModalBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    partnerModal.classList.add('show');
+                });
+            }
+
+            if (closePartnerModalBtn) {
+                closePartnerModalBtn.addEventListener('click', () => {
+                    partnerModal.classList.remove('show');
+                });
+            }
+
+            if (partnerModal) {
+                partnerModal.addEventListener('click', (e) => {
+                    if (e.target === partnerModal) {
+                        partnerModal.classList.remove('show');
+                    }
+                });
+            }
+        }
+
+        function attachFormSubmitHandlers() {
+            const volunteerForm = document.getElementById('volunteer-form');
+            const partnerForm = document.getElementById('partner-form');
+
+            if (volunteerForm) {
+                volunteerForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+
+                    if (!isFirebaseReady) {
+                        showMessage("Cannot submit. Server connection failed. Please refresh and try again.", 'error');
+                        return;
+                    }
+
+                    const formData = new FormData(volunteerForm);
+                    const volunteerData = {};
+                    
+                    const areasOfInterest = [];
+                    const skills = [];
+                    const rolesInterestedIn = [];
+
+                    for (let [key, value] of formData.entries()) {
+                        if (key === 'areas_of_interest') {
+                            areasOfInterest.push(value);
+                        } else if (key === 'skills') {
+                            skills.push(value);
+                        } else if (key === 'roles_interested_in') {
+                            rolesInterestedIn.push(value);
+                        } else if (key.endsWith('_other_text') && value) {
+                            const baseKey = key.replace('_other_text', '');
+                            if (baseKey === 'areas_of_interest') {
+                                if (formData.get('areas_of_interest').includes('Other')) areasOfInterest.push(`Other: ${value}`);
+                            } else if (baseKey === 'skills') {
+                                if (formData.get('skills').includes('Other')) skills.push(`Other: ${value}`);
+                            }
+                        } else {
+                            volunteerData[key] = value;
+                        }
+                    }
+
+                    volunteerData.areas_of_interest = areasOfInterest;
+                    volunteerData.skills = skills;
+                    volunteerData.roles_interested_in = rolesInterestedIn;
+                    volunteerData.timestamp = serverTimestamp();
+
+                    if (auth.currentUser) {
+                        try {
+                            const collectionRef = collection(db, `artifacts/${appId}/public/data/volunteerApplications`);
+                            await addDoc(collectionRef, volunteerData);
+                            showMessage("Volunteer application submitted successfully! Thank you.", 'success');
+                            volunteerForm.reset();
+                            document.getElementById('volunteer-modal').classList.remove('show');
+                        } catch (error) {
+                            showMessage("Failed to submit volunteer application. Please try again.", 'error');
+                        }
+                    } else {
+                        showMessage("Authentication error. Please refresh and try again.", 'error');
+                    }
+                });
+            }
+
+            if (partnerForm) {
+                partnerForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+
+                    if (!isFirebaseReady) {
+                        showMessage("Cannot submit. Server connection failed. Please refresh and try again.", 'error');
+                        return;
+                    }
+
+                    const formData = new FormData(partnerForm);
+                    const partnerData = {};
+                    for (let [key, value] of formData.entries()) {
+                        partnerData[key] = value;
+                    }
+                    partnerData.timestamp = serverTimestamp();
+
+                    if (auth.currentUser) {
+                        try {
+                            const collectionRef = collection(db, `artifacts/${appId}/public/data/partnerApplications`);
+                            await addDoc(collectionRef, partnerData);
+                            showMessage("Partnership request submitted successfully! We'll be in touch.", 'success');
+                            partnerForm.reset();
+                            document.getElementById('partner-modal').classList.remove('show');
+                        } catch (error) {
+                            showMessage("Failed to submit partnership request. Please try again.", 'error');
+                        }
+                    } else {
+                        showMessage("Authentication error. Please refresh and try again.", 'error');
+                    }
+                });
+            }
+        } 
+
+        // =========================================================================
+        // JavaScript for Image Carousel (Impact Section) - WITH ARROWS
+        // =========================================================================
+        const carouselWrapper = document.querySelector('.carousel-wrapper');
+        const carouselTrack = document.querySelector('.carousel-track');
+        
+        let currentScroll = 0;
+        let itemWidth = 0;
+        let trackWidth = 0;
+        let animationFrameId = null;
+        let autoScrollTimer = null;
+
+        window.allGalleryImages = [ 
+            { url: "https://i.ibb.co/PvFw5WTR/Houston-Notting-Park-1.jpg", address: "Houston, Notting Park" },
+            { url: "https://i.ibb.co/93pd2SQZ/Glow-in-the-dark-personal-5.jpg", address: "Personal Project" },
+            { url: "https://i.ibb.co/CK5W7gwz/Glow-in-the-dark-personal-4.jpg", address: "Personal Project" },
+            { url: "https://i.ibb.co/Rpj8Xw6W/Katy-The-Learning-Experience-Katy-Mills-2.jpg", address: "Katy, The Learning Experience Katy Mills" },
+            { url: "https://i.ibb.co/GvVcXDD6/Portland-Rivergrove-Elementary-School.jpg", address: "Portland, Rivergrove Elementary School" },
+            { url: "https://i.ibb.co/YBBLjpNG/Portland-Rockcreek-Elementary-School-2.jpg", address: "Portland, Rockcreek Elementary School" },
+            { url: "https://i.ibb.co/SqNXJwj/San-Diego-CA-Pacific-Highlands-Ranch-Library-2.jpg", address: "San Diego, Pacific Highlands Ranch Library" },
+            { url: "https://i.ibb.co/j9JtMYg4/San-Diego-CA-Pacific-Highlands-Ranch-Library-1.jpg", address: "San Diego, Pacific Highlands Ranch Library" },
+            { url: "https://i.ibb.co/ntmW7DV/San-Diego-CA-Pacific-Highlands-Ranch-Library.jpg", address: "San Diego, Pacific Highlands Ranch Library" },
+            { url: "https://i.ibb.co/C59R02HN/Sugarland-TX-The-Learning-Experience-Spring-Branch-1.jpg", address: "Sugarland, The Learning Experience Spring Branch" },
+            { url: "https://i.ibb.co/tPNwGdfj/Sugarland-TX-The-Learning-Experience-Spring-Branch.jpg", address: "Sugarland, The Learning Experience Spring Branch" },
+            { url: "https://storage.googleapis.com/maker-suite-content-cache/IMG_8866.webp-1e5d553e-c941-431d-beb2-32b23d727bca", address: "Glow in the Dark Project" },
+            { url: "https://storage.googleapis.com/maker-suite-content-cache/IMG_8867.webp-89858af1-616a-4b3b-9f4e-ef7d7c79f8e6", address: "Glow in the Dark Project" },
+            { url: "https://storage.googleapis.com/maker-suite-content-cache/IMG_9941.webp-3b6abe84-e946-4258-9913-7f50cd19b7aa", address: "Classroom Workshop" },
+            { url: "https://storage.googleapis.com/maker-suite-content-cache/IMG_9950.webp-a59d297b-2e06-451d-81e3-15380fcaa7cf", address: "Classroom Workshop" },
+            { url: "https://storage.googleapis.com/maker-suite-content-cache/IMG_0499.jpg-bf38faf8-160e-425a-b7b1-66f88e87467c", address: "Student Artwork Display" },
+            { url: "https://storage.googleapis.com/maker-suite-content-cache/IMG_0501.jpg-782e5a25-5cc9-47c6-8eff-6d0a7a521e8e", address: "Student Artwork Display" },
+            { url: "https://storage.googleapis.com/maker-suite-content-cache/IMG_0491.jpg-39565a99-bfb9-4621-80c2-9ab8dac86a3a", address: "Project Showcase" },
+            { url: "https://storage.googleapis.com/maker-suite-content-cache/IMG_0492.webp-768807a1-a52d-40de-8c62-639ffc932eca", address: "Overhead Classroom View" },
+            { url: "https://storage.googleapis.com/maker-suite-content-cache/IMG_0423.webp-d4dc7804-a8a4-4bd9-8741-5636b5406fa8", address: "Workshop in Progress" },
+            { url: "https://storage.googleapis.com/maker-suite-content-cache/IMG_0490.jpg-1b92103a-c428-49bf-b576-7c77cc2976aa", address: "Creative Project Display" }
+        ];
+
+        function setupCarousel() {
+            if (!carouselTrack) return;
+            carouselTrack.innerHTML = '';
+            
+            const allImages = [...window.allGalleryImages, ...window.allGalleryImages]; 
+
+            allImages.forEach(imageObj => {
+                const imgContainer = document.createElement('div');
+                imgContainer.classList.add('carousel-image-container');
+                const img = document.createElement('img');
+                img.src = imageObj.url; 
+                img.classList.add('carousel-image');
+                img.alt = imageObj.address; 
+                img.onerror = () => {
+                    img.src = 'https://placehold.co/400x300/e0e0e0/555555?text=Image+Error';
+                };
+                imgContainer.appendChild(img);
+                carouselTrack.appendChild(imgContainer);
+            });
+
+            addCarouselEventListeners();
+            calculateDimensions();
+            startAutoScroll();
+        }
+
+        function calculateDimensions() {
+            if (!carouselTrack || !carouselTrack.children.length) return;
+            const firstItem = carouselTrack.children[0];
+            const itemStyle = window.getComputedStyle(firstItem);
+            const marginRight = parseFloat(itemStyle.marginRight) || 0;
+            itemWidth = firstItem.offsetWidth + marginRight;
+            trackWidth = itemWidth * window.allGalleryImages.length;
+        }
+
+        function autoScrollStep() {
+            currentScroll -= 0.8; 
+            if (currentScroll <= -trackWidth) {
+                currentScroll = 0; 
+            }
+            carouselTrack.style.transform = `translateX(${currentScroll}px)`;
+            animationFrameId = requestAnimationFrame(autoScrollStep);
+        }
+
+        function moveCarousel(amount) {
+            stopAutoScroll();
+            
+            let newScroll = currentScroll - amount;
+            
+            carouselTrack.style.transition = 'transform 0.5s ease';
+            carouselTrack.style.transform = `translateX(${newScroll}px)`;
+            
+            setTimeout(() => {
+                carouselTrack.style.transition = 'none'; 
+                if (newScroll <= -trackWidth) {
+                    currentScroll = newScroll + trackWidth;
+                } else if (newScroll > 0) {
+                     currentScroll = newScroll - trackWidth;
+                } else {
+                    currentScroll = newScroll;
+                }
+                carouselTrack.style.transform = `translateX(${currentScroll}px)`;
+            }, 500); 
+
+            resetAutoScroll(); 
+        }
+        
+        function startAutoScroll() {
+            stopAutoScroll(); 
+            carouselTrack.style.transition = 'none';
+            animationFrameId = requestAnimationFrame(autoScrollStep);
+        }
+
+        function stopAutoScroll() {
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+                animationFrameId = null;
+            }
+            clearTimeout(autoScrollTimer);
+        }
+
+        function resetAutoScroll() {
+            stopAutoScroll();
+            autoScrollTimer = setTimeout(startAutoScroll, 5000); 
+        }
+
+        function addCarouselEventListeners() {
+            const prevArrow = carouselWrapper?.querySelector('.prev-arrow');
+            const nextArrow = carouselWrapper?.querySelector('.next-arrow');
+
+            if (prevArrow) prevArrow.addEventListener('click', () => moveCarousel(-itemWidth));
+            if (nextArrow) nextArrow.addEventListener('click', () => moveCarousel(itemWidth));
+
+            if (carouselWrapper) {
+                carouselWrapper.addEventListener('mouseenter', stopAutoScroll);
+                carouselWrapper.addEventListener('mouseleave', resetAutoScroll);
+            }
+
+            window.addEventListener('resize', () => {
+                stopAutoScroll();
+                calculateDimensions();
+                currentScroll = 0; 
+                carouselTrack.style.transform = 'translateX(0px)';
+                startAutoScroll();
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Setup mobile navigation
+            const burger = document.querySelector('.burger');
+            const navLinks = document.querySelector('.nav-links');
+            const navLinksLi = document.querySelectorAll('.nav-links li');
+
+            burger.addEventListener('click', () => {
+                navLinks.classList.toggle('nav-active');
+                navLinksLi.forEach((link, index) => {
+                    if (link.style.animation) {
+                        link.style.animation = '';
+                    } else {
+                        link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
+                    }
+                });
+                burger.classList.toggle('toggle');
+            });
+
+            // Attach handlers to open/close modals
+            attachModalToggleHandlers();
+            
+            // Setup particle animation
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            const particleCount = 100;
+            const bondDistance = 150;
+
+            function random(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            class Particle {
+                constructor() {
+                    this.x = random(0, canvas.width);
+                    this.y = random(0, canvas.height);
+                    this.vx = random(-0.2, 0.2); 
+                    this.vy = random(-0.2, 0.2); 
+                    this.radius = 2;
+                    this.color = '#3498db'; 
+                    this.opacity = random(0.5, 0.8);
+                }
+
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    if (this.x < 0 || this.x > canvas.width) {
+                        this.vx *= -1;
+                    }
+                    if (this.y < 0 || this.y > canvas.height) {
+                        this.vy *= -1;
+                    }
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${parseInt(this.color.slice(1, 3), 16)}, ${parseInt(this.color.slice(3, 5), 16)}, ${parseInt(this.color.slice(5, 7), 16)}, ${this.opacity})`;
+                    ctx.fill();
+                }
+            }
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                particles = [];
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push(new Particle());
+                }
+            }
+
+            function drawBonds() {
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+
+                        if (distance < bondDistance) {
+                            const opacity = 1 - (distance / bondDistance);
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(52, 152, 219, ${opacity * 0.5})`;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animateBackground() {
+                requestAnimationFrame(animateBackground);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.2)'; // Fading trail on white background
+                ctx.fillRect(0, 0, canvas.width, canvas.height); 
+                
+                drawBonds();
+                particles.forEach(particle => {
+                    particle.update();
+                    particle.draw();
+                });
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            animateBackground();
+
+            // Setup carousel
+            if (carouselTrack) {
+                setupCarousel();
+            }
+        });
+
+    </script>
+</body>
+</html>
